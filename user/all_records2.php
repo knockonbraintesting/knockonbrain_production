@@ -1,0 +1,558 @@
+<?php
+   // include "../custom/jheader.php";
+    session_start();
+    $cid = $_SESSION['ID'];
+    include 'data.php';
+    
+    $sql = "SELECT * FROM details WHERE cid='$cid' ORDER BY date DESC LIMIT 4";
+?>
+ <style>
+        body {
+            background: #fff;
+            font-size: 15px;
+            margin-top: 0;
+            /*margin-left:200px;*/
+            /*background: #80d4ff;*/
+        }
+
+        .tab{
+           /*width: 100%;*/
+           table-layout: auto;
+           margin: 25px 30px;
+           margin-right: -20px;
+           color:black;
+           margin-left:13%;
+
+       }
+       
+    .table-responsive {
+        box-shadow: rgb(0 0 0 / 5%) 0px 20px 20px, rgb(0 0 0 / 12%) 0px 4px 6px, rgb(0 0 0 / 7%) 0px 6px 13px, rgb(0 0 0 / 5%) 0px -2px 5px;
+        margin-left: 19%;
+        margin-right: 40%;
+        margin-bottom: 20%;
+        width: 78%;
+        border-right: 3px solid white;
+       /*padding:-50px -80px;*/
+    }
+    .table-wrapper {
+        min-width: 1000px;
+        background: #fff;
+        padding: 2px 8px;
+        
+        border-radius: 3px;
+        box-shadow: 1px 1px 1px rgba(0,0,0,.05);
+    }
+    .table-title {
+        padding-bottom: 15px;
+        color: #fff;
+        border-radius: 3px 3px 0 0;
+    }
+    .table-title h2 {
+        margin: 5px 0 0;
+        font-size: 18px;
+    }
+    .table-title .btn {
+        color: #566787;
+        float: right;
+        font-size: 13px;
+        background: #fff;
+        border: none;
+        min-width: 5px;
+        border-radius: 2px;
+        border: none;
+        outline: none !important;
+        margin-left: 10px;
+    }
+    .table-title .btn:hover, .table-title .btn:focus {
+        color: #566787;
+        background: #f2f2f2;
+    }
+    .table-title .btn i {
+        float: left;
+        font-size: 15px;
+        margin-right: 1px;
+    }
+    .table-title .btn span {
+        float: left;
+        margin-top: 2px;
+    }
+    table.table tr th, table.table tr td {
+        border-color: #e9e9e9;
+        padding: 12px 5px;
+        vertical-align: middle;
+        width: 1px;
+    }
+    table.table tr th:first-child {
+        width: 1px;
+    }
+    table.table tr th:last-child {
+        width: 1px;
+    }
+    table.table-striped tbody tr:nth-of-type(odd) {
+        background-color: #fcfcfc;
+    }
+    table.table-striped.table-hover tbody tr:hover {
+        background: #f5f5f5;
+    }
+    table.table th i {
+        font-size: 8px;
+        margin: 0 2px;
+        cursor: pointer;
+    }	
+    table.table td:last-child i {
+        opacity: 0.9;
+        font-size: 15px;
+        margin: 0 2px;
+    }
+    table.table td a {
+        font-weight: bold;
+        color: #566787;
+        display: inline-block;
+        text-decoration: none;
+    }
+    table.table td a:hover {
+        color: #2196F3;
+    }
+    table.table td a.settings {
+        color: #2196F3;
+    }
+    table.table td a.delete {
+        color: #F44336;
+    }
+    table.table td i {
+        font-size: 15px;
+    }
+    table.table .avatar {
+        border-radius: 50%;
+        vertical-align: middle;
+        margin-right: 1px;
+    }
+    .status {
+        font-size: 25px;
+        margin: 2px 2px 0 0;
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 10px;
+        margin-bottom: 15px;
+        margin-top: 10px;
+    }
+    .btn{
+        background: linear-gradient(-135deg, #1de9b6 0%, #1dc4e9 100%);
+         background-color: #edf6fa;
+    border: 2px solid #1dc4e9;
+    color: black;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition:800ms ease all;
+    }
+    /*.bull{*/
+    /*    margin-bottom: 10px;*/
+    /*    margin-top: -10px;*/
+    /*}*/
+    .text-success {
+        color: #10c469;
+    }
+    .text-info {
+        color: #62c9e8;
+    }
+    .text-warning {
+        color: #FFC107;
+    }
+    .text-danger {
+        color: #ff5b5b;
+    }
+    .hint-text {
+        float: left;
+        margin-top: 10px;
+        font-size: 13px;
+    }
+    .loader-bg .loader-track {
+        display: none;
+    }
+    
+    .filter-btn{
+        /*margin-top: -560px;*/
+        margin-left: -30px;
+        margin-right: 14px;
+        width: 120px;
+        height: 25px;
+        margin-bottom: 20px;
+        background-color: #4b4f4c;
+        color: #fff;
+        font-size: 12px;
+        border: 2px #000;
+    }
+    
+    .days{
+        /*margin-left: 30px;*/
+        width: 280px;
+        height: 25px;
+    }
+    
+    .container-xl{
+        display: flex;
+    }
+    
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    
+    #rec h1{
+        font-size:2rem;
+        font-weight:bolder;
+        color: #333232;
+        text-align:center;
+        margin-top:4px;
+        margin-bottom: 30px;
+        margin-left:14%;
+    }
+    
+    @media (max-width: 600px){
+        #rec h1{
+            margin-top: 10px !important;
+            margin-left: 0%;
+        }
+        .tab td{
+            padding: 0px !important;
+        }
+        /*.table-responsive{*/
+        /*    width: 90% !important;*/
+            /*margin-left: 20px;*/
+        /*    margin-top: 450px;*/
+        /*    margin-right: 10px;*/
+        /*    margin-left: -240px;*/
+        /*}*/
+        .table-responsive{
+            width: 90% !important;
+            margin-left: 20px;
+            margin-top: 40px;
+            margin-right: 10px;
+            margin-left: 20px;
+        }
+        /*.dropContainer{*/
+        /*    margin-left: -40px;*/
+        /*    margin-right: -40px;*/
+        /*}*/
+        .select{
+      padding: 30px 30px 24px 30px;
+      /*border: #808080;*/
+    }
+    }
+
+</style>
+        <div class="table-responsive">
+        <div class="table-wrapper">
+            <div id="rec">
+    <h1>Invited Candidates Status</h1>
+</div>
+        <br>
+        <div>
+            <span class="loc">
+        <span class="status text-success">&bull;</span> Completed
+        <span class="status text-warning">&nbsp;&nbsp;&bull;</span> Partially - Completed
+        <span class="status text-danger">&nbsp;&nbsp;&bull;</span> Not - Completed 
+        </span>
+        <button class="btn" type="button" onclick="exportData()" style="float: right; border-radius: 4px; margin-bottom: 2px; font-size: 14px; padding-bottom: 5px;">Export Entries</button>
+         </div>
+            <table class="table table-striped table-hover" id="table">
+
+                <thead >
+                    <tr>
+                        <th style="padding-right: 15px">S.No.</th>
+                        <th style="padding-right: 0px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;E-mail</th>						
+                        <th style="padding-right: 10px">MCQ Test-1</th>
+                        <th style="padding-right: 10px">MCQ Test-2</th>
+                        <th style="padding-right: 10px">MCQ Test-3</th>
+                        <th style="padding-right: 0px">MCQ Test-4</th>
+                        <th style="padding-right: 30px">Coding</th>
+                        <!--<th style="padding-right: 20px;">Psychometric</th>-->
+                        <th style="padding-left: 5px">Status</th>
+                        <!--<th>Action</th>-->
+                    </tr>
+                </thead>
+
+                    <tbody>
+
+                        <?php
+                            
+                            // Selecting all emails of a cid, i.e all candidates who have been sent a test by this cid
+                            $sql_email = "Select email from(
+                                    (SELECT email, date FROM details where cid=$cid ORDER BY date )
+                                    UNION
+                                    (SELECT email, date FROM code_details where cid=$cid ORDER BY date )
+                                    UNION
+                                    (SELECT email, date FROM psycho_details where cid=$cid ORDER BY date )) as tableee45 GROUP BY email ORDER BY date desc";
+                                    
+                            $result_email = mysqli_query($con1, $sql_email);
+                            
+                            $email_count = 0; //variable for counting number of emails
+                            
+                            while($row = mysqli_fetch_assoc($result_email))
+                            {
+                                
+                                $emails[$email_count] = $row['email']; //putting all emails in an array
+                                
+                                $test_sent_count = 0;
+                                
+                                //selecting quiz id of MCQ tests and status of particular emails, latest 4 mcq tests will be fetched
+                                $sql = "SELECT DISTINCT(quiz_id), email FROM details WHERE cid='$cid' AND email='$emails[$email_count]' ORDER BY date DESC LIMIT 4"; 
+                            
+                                $result = mysqli_query($con1, $sql);
+                                
+                                $i = 0;
+                                
+                                while($row = mysqli_fetch_assoc($result))
+                                {
+                                    $mcq_array[$i] = $row['quiz_id']; // putting latest 4 mcq tests in an array
+                                    $i++;
+                                }
+                                
+                                $test_sent_count = $test_sent_count + count($mcq_array);
+                                
+                                //traversing the mcq array 
+                                for($j = 0; $j < count($mcq_array); $j++)
+                                {
+                                    $sql_name = "SELECT category from exam_category WHERE id='$mcq_array[$j]'"; // selecting mcq test name
+                                    $result_name = mysqli_query($con1, $sql_name);
+                                    
+                                    $sql_status = "SELECT status from details WHERE cid='$cid' AND email='$emails[$email_count]' AND quiz_id='$mcq_array[$j]' ORDER BY date DESC LIMIT 1"; // selecting status
+                                    $result_status = mysqli_query($con1, $sql_status);
+                                    
+                                    $sql_score = "SELECT scoreper from results WHERE cid='$cid' AND email='$emails[$email_count]' AND quiz_id='$mcq_array[$j]' ORDER BY date DESC LIMIT 1"; // selecting score percentage
+                                    $result_score = mysqli_query($con1, $sql_score);
+                                    
+                                    //fetching mcq test name and putting it in this array
+                                    $row_name = mysqli_fetch_row($result_name);
+                                    $name_array[$j] = $row_name[0];
+                                    
+                                    //fetching mcq test status and putting it in this array
+                                    $row_status = mysqli_fetch_row($result_status);
+                                    $status_array[$j] = $row_status[0];
+                                    
+                                    //fetching mcq test score and putting it in this array
+                                    $row_score = mysqli_fetch_row($result_score);
+                                    $score_array[$j] = $row_score[0];
+                                }
+                                
+                                //slecting coding language
+                                $sql_code = "SELECT lang FROM code_details WHERE cid='$cid' AND email='$emails[$email_count]' ORDER BY date DESC LIMIT 1";
+                                $result_code = mysqli_query($con1, $sql_code);
+                                $row_code = mysqli_fetch_row($result_code);
+                                $code_name = $row_code[0]; // fetching code language name
+                                
+                                // updating coding test attempted status
+                                $sql_code_attempt = "SELECT count(*) FROM code_result WHERE cid='$cid' AND email='$emails[$email_count]' AND lg='$code_name'";
+                                $result_code_attempt = mysqli_query($con1, $sql_code_attempt);
+                                $row_code_attempt = mysqli_fetch_row($result_code_attempt);
+                                $code_attempt = $row_code_attempt[0];
+                                
+                                if($code_attempt > 0)
+                                {
+                                    $sql_attempt_status = "SELECT status from code_details WHERE cid='$cid' AND email='$emails[$email_count]' AND lang='$code_name'";
+                                    $result_attempt_status = mysqli_query($con1, $sql_attempt_status);
+                                    $row_attempt_status = mysqli_fetch_row($result_attempt_status);
+                                    $code_attempt_status = $row_attempt_status[0];
+                                    $sql_update_attempt = "UPDATE code_details SET status='Attempted' WHERE cid='$cid' AND email='$emails[$email_count]' AND lang='$code_name'";
+                                    $result = mysqli_query($con1, $sql_update_attempt);
+                                    $code_attempt_status = "Attempted";
+                                }
+                                
+                                if($code_name != "")
+                                    $test_sent_count++;
+                                
+                                //selecting coding test status
+                                $sql_code_status = "SELECT status FROM code_details WHERE cid='$cid' AND email='$emails[$email_count]' AND lang='$code_name' ORDER BY date DESC";
+                                $result_code_status = mysqli_query($con1, $sql_code_status);
+                                $row_code_status = mysqli_fetch_row($result_code_status);
+                                $code_status = $row_code_status[0]; //fetching coding test status
+                                
+                                if($code_status == "Attempted")
+                                {
+                                    //selecting code test score
+                                    $sql_code_score = "SELECT res_per FROM code_result WHERE cid='$cid' AND email='$emails[$email_count]' AND lg='$code_name'";
+                                    $result_code_score = mysqli_query($con1, $sql_code_score);
+                                    $row_code_score = mysqli_fetch_row($result_code_score);
+                                    $code_score = $row_code_score[0]; //fetching coding test score
+                                }
+                                
+                                //selecting psychometric test details
+                                // $sql_psycho = "SELECT * FROM psycho_details WHERE cid='$cid' AND email='$emails[$email_count]' ORDER BY date DESC LIMIT 1";
+                                // $result_psycho = mysqli_query($con1, $sql_psycho);
+                                // $num_rows_psycho = mysqli_num_rows($result_psycho);
+                                
+                                // //if any psychometric test was sent to an email, then find out its status
+                                // if($num_rows_psycho == 1)
+                                // {
+                                //     $sql_psycho_status = "SELECT status FROM psycho_details WHERE cid='$cid' AND email='$emails[$email_count]' ORDER BY date DESC";
+                                //     $result_psycho_status = mysqli_query($con1, $sql_psycho_status);
+                                //     $row_psycho_status = mysqli_fetch_row($result_psycho_status);
+                                //     $psycho_status = $row_psycho_status[0];
+                                //     $test_sent_count++;
+                                // }
+                                
+                                $attempted_test_count = 0; //variable for counting number of attempted tests by a candidate
+                                    
+                                $sno = $email_count + 1;
+                                echo "<tr><td>$sno</td>";
+                                echo "<td> $emails[$email_count] </td>"; //display email
+                                
+                                for($k = 0; $k < 4; $k++) // loop to display latest 4 mcq tests
+                                {
+                                    if($status_array[$k]=="Attempted")//if status is attempted, change font colour of mcq test name to green and display test score
+                                    {
+                                        echo "<td style='color:#59c23c';>" . $name_array[$k] . ": " . $score_array[$k] . "% </td>";
+                                        
+                                        $attempted_test_count++;
+                                    }
+                                    else //if status is not attempted then print test name
+                                        echo "<td>" . $name_array[$k] . "</td>";
+                                }
+                                
+                                if($code_status=="Attempted") //if coding test status is attempted, then print coding language name with green colour
+                                {
+                                    echo "<td style='color:#59c23c';>" . $code_name . ": " . $code_score . "%</td>";
+                                    
+                                    $attempted_test_count++;
+                                }
+                                else
+                                    echo "<td>" . $code_name . "</td>"; //else display coding language name normally
+                                    
+                                // if($num_rows_psycho == 1 && $psycho_status == "Attempted") //if psychometric test was sent and its attempted, display it with green colour
+                                // {
+                                //     echo "<td style='color:#59c23c';>Personality Assessment</td>";
+                                    
+                                //     $attempted_test_count++;
+                                // }
+                                
+                                // else if($num_rows_psycho == 1 && $psycho_status == "Not Attempted") //if psychometric test was sent but wasn't attempted, display it normally
+                                //     echo "<td>Personality Assessment</td>";
+                                // else
+                                //     echo "<td></td>"; //if no test was sent, then display empty column
+                                
+                                if($attempted_test_count == 0) // not attempted
+                                    echo "<td style='color: #fa051d; text-align: center; font-size: 20px;'>●</td></tr>";
+                                    
+                                else if($attempted_test_count > 0 && $attempted_test_count < $test_sent_count) //partially attempted
+                                    echo "<td style='color: #F7CA18; text-align: center; font-size: 20px;'>●</td></tr>";
+                                    
+                                else if($attempted_test_count == $test_sent_count) // completed
+                                    echo "<td style='color: #10c469; text-align: center; font-size: 20px;'>●</td></tr>";
+                                
+                                $email_count++; //increment email count to run the loop and perform actions for next email
+                            }
+                        ?>
+
+                    </tbody>
+                </table>
+                <script>
+                    
+                    let attempt3 = <?php echo json_encode($attempt_status); ?>;
+                    
+                    function exportData(attempt){
+                    /* Get the HTML data using Element by Id */
+                    var table = document.getElementById("table");
+                    
+                    /* Declaring array variable */
+                    var rows =[];
+                    
+                    //iterate through rows of table
+                    for(var i=0,row ; row = table.rows[i] ; i++){
+                        
+                        //rows would be accessed using the "row" variable assigned in the for loop
+                        //Get each cell value/column from the row
+                        
+                        column1 = row.cells[0].innerText;
+                        // column2 = can_name[j];
+                        column2 = row.cells[1].innerText;
+                        
+                        //test1
+                        let col3 = row.cells[2].innerText;
+                        let col3arr = col3.split(":");
+                        column3 = col3arr[0];
+                        if(i==0)
+                            column4 = "Test-1 Score";
+                        else
+                            column4 = col3arr[1];
+                        
+                        //test2
+                        let col5 = row.cells[3].innerText;
+                        let col5arr = col5.split(":");
+                        column5 = col5arr[0];
+                        if(i==0)
+                            column6 = "Test-2 Score";
+                        else
+                            column6 = col5arr[1];
+                        
+                        //test3
+                        let col7 = row.cells[4].innerText;
+                        let col7arr = col7.split(":");
+                        column7 = col7arr[0];
+                        if(i==0)
+                            column8 = "Test-3 Score";
+                        else
+                            column8 = col7arr[1];
+                        
+                        //test4
+                        let col9 = row.cells[5].innerText;
+                        let col9arr = col9.split(":");
+                        column9 = col9arr[0];
+                        if(i==0)
+                            column10 = "Test-4 Score";
+                        else
+                            column10 = col9arr[1];
+                        
+                        //test5
+                        let col11 = row.cells[6].innerText;
+                        let col11arr = col11.split(":");
+                        column11 = col11arr[0];
+                        if(i==0)
+                            column12 = "Coding Test Score";
+                        else
+                            column12 = col11arr[1];
+                        
+                        // column14 = currAttemptStatus;
+                 
+                    /* add a new records in the array */
+                        rows.push(
+                            [
+                                column1,
+                                column2,
+                                column3,
+                                column4,
+                                column5,
+                                column6,
+                                column7,
+                                column8,
+                                column9,
+                                column10,
+                                column11,
+                                column12
+                                // column13,
+                                // column14
+                            ]
+                        );
+                 
+                    }
+                    csvContent = "data:text/csv;charset=utf-8,";
+                     /* add the column delimiter as comma(,) and each row splitted by new line character (\n) */
+                    rows.forEach(function(rowArray){
+                        row = rowArray.join(",");
+                        csvContent += row + "\r\n";
+                    });
+             
+                    /* create a hidden <a> DOM node and set its download attribute */
+                    var encodedUri = encodeURI(csvContent);
+                    var link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "CanProgress.csv");
+                    document.body.appendChild(link);
+                     /* download the data file named "Stock_Price_Report.csv" */
+                    link.click();
+                }
+                
+            </script>
+            </div>
+        </div>

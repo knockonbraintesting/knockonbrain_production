@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- style sheet -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- aos -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- remix icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anta&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  <!-- end google fonts -->
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+  <!-- bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <!-- swiper js  -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <title>KnockonBrain - Make Recruitment Easy</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+</head>
+
+<body style="background-color: 90e0ef;">
+  <!-- #f3fffa; -->
+  <!-- start navbar section -->
+  <nav class="navbar" style="background-color: white" >
+    <div class="navbar-logo-container">
+      <img src="./kob/assets/logo1.png" class="navbar-logo"></img>
+    </div>
+
+    <div class="navbar-menu-items" id="navbar-menu">
+      <p class="nav-links">
+        <a href="https://knockonbrain.com/index.php">
+          Home
+        </a>
+      </p>
+
+      <p class="nav-links">
+        <a href="#about">
+          About
+        </a>
+      <p class="nav-links">
+        <a href="#features">
+          Features
+        </a>
+      </p>
+      <p class="nav-links">
+        <a href="#our-mission">
+          Our Mission
+        </a>
+      </p>
+      <p class="nav-links">
+        <a href="#nft">
+          NFT
+        </a>
+      </p>
+
+    </div>
+
+    <!-- mobile sidebar toggle button -->
+    <div class="sidebar-toggle" onclick="toggleSidebar()">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </nav>
+  <!-- end navbar section -->
+
+  <main>
+    <!-- start hero section -->
+    <div class="hero-section">
+      <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="hero-content">
+        <h1 class="hero-title">
+          <span id="hero-text" style="color: #7a03f9;">KOB Coin</span>
+          Launching Soon
+        </h1>
+        <p class="hero-paragraph">
+          Introducing the world's first blockchain-powered recruitment platform, revolutionizing how talent meets
+          opportunity.
+      </div>
+      <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="hero-buttons">
+        <button class="read-btn" id="read-btn">
+          Read WhitePaper
+        </button>
+        <button class="follow-btn" id="follow-btn">
+          Follow on Twitter
+        </button>
+
+        <button class="read-btnn" id="read-btnn">
+          Feel the products
+        </button>
+      </div>
+    </div>
+    <!-- end hero section -->
+
+
+    <!-- how it works section -->
+    <section class="how-it-works">
+      <h1 data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="hiw-title">How KOB works</h1>
+      <div class="first-row">
+        <div data-aos="fade-right" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="first-text-container">
+          <h1 class="second-title" style="font-size: 37px;" >Revolutionizing Recruitment<span class="highlight-title" style="color: #7a03f9;">
+            Technology
+            </span>
+          </h1>
+          <p class="first-text" style="font-size: 18px;"> Knock On Brain: The Ultimate Online Assessment Tool for Evaluating Job Applicants - 
+            Experience Recorded Test Videos with AI/ML Auto Proctoring, a Distinctive Feature Unmatched in the Market
+            (nLRT).</p>
+        </div>
+        <div data-aos="fade-left" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="first-image-container">
+          <img class="first-image" id="first-image" src="./kob/assets/how_it_works_1-removebg-preview (1).png" style="width: 400px; height: 400px;"></img>
+        </div>
+      </div>
+
+      <div class="second-row">
+        <div data-aos="fade-right" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="second-image-container">
+          <img class="second-image" id="second-image" src="./kob/assets/how_it_works_2-removebg-preview.png" style="width: 400px; height: 400px;" ></img>
+        </div>
+        <div data-aos="fade-left" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="second-text-container">
+          <h1 class="second-title" style="font-size: 37px;">Unlock Elite Services With KOB Coin <span class="highlight-title" style="color: #7a03f9;">
+            KOB Coin
+            </span>
+          </h1>
+          <p class="second-text" style="font-size: 18px;">With KOB Coin, users will not only gain access to our cutting-edge assessment tool services, 
+            but they also unlock the opportunity to earn KOB rewards as they reach milestones in their recruitment journey.
+            (nLRT).</p>
+        </div>
+      </div>
+
+      <div class="third-row">
+        <div data-aos="fade-right" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="third-text-container">
+          <h1 class="second-title" style="font-size: 37px;">AI/ML Empowered Auto Proctoring
+            <span class="highlight-title" style="color: #7a03f9;">
+              Proctoring
+            </span>
+          </h1>
+          <p class="third-text" style="font-size: 18px;">Seamlessly monitor exams with advanced technology, ensuring fairness and security throughout. 
+            Experience innovation at its finest with Knock On Brain
+
+            (nLRT).</p>
+        </div>
+
+        <div data-aos="fade-right" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="third-image-container">
+          <img class="third-image" id="first-image" src="./kob/assets/how_it_works_3-removebg-preview.png" style="width: 400px; height: 400px;"></img>
+        </div>
+      </div>
+    </section>
+    <!-- end how it works section -->
+
+
+
+    <!-- aiml section -->
+    <div class="aiml-section">
+      <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="aiml-image-container">
+        <img src="./kob/assets/AIML11.gif"></img>
+      </div>
+      <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="aiml-text-container">
+        <!-- <p class="aiml-pill">
+          Live Shop Feature
+          </p? /> -->
+        <h2 style=" font-size: 37px";>
+          <span class="aiml-stats" style="color: blueviolet; font-size: 45px; font-family: Recoleta-Bold";>
+            23K+
+          </span >
+          Assessments, Several Companies Onboard
+        </h2>
+        <p class="aiml-text" id="aiml-text" style="font-size: 18px; font-family: montserrat";>
+          Discover the power of Knock On Brain, where over 23,000 assessments have already transformed recruitment for multiple leading companies.
+          Join our revolution and streamline your hiring process with advanced assessment tools trusted by industry leaders.
+
+        </p>
+      </div>
+    </div>
+    <!-- aiml asset section -->
+
+
+    <!--Funded Section -->
+    <section class="funded">
+      <div class="containers" data-aos="fade-up">
+          <header class="section-header">
+            <h2 style="font-size: 24px; font-weight: 700; color: #012970;">Our Investor</h2>
+          </header>
+  
+          <div class="containerz">
+            <img src="https://media-exp1.licdn.com/dms/image/C4D0BAQGvVdinpchuDA/company-logo_200_200/0/1585285056076?e=2159024400&v=beta&t=j5Hh8F06n7Rt3-pzLpLVdFOufVAAf5u2BVXxmcvWBhA" alt="GIIT" style="width:150px">
+            <p style="margin-top: 35px ; "><b>GIIT SOLUTIONS,</b> which is a prominent IT company, renowned for their work with Solana and Guild of Guardians which is a product of Immutable X.</p>
+         
+         
+           <!--<div>
+            <button class="copy">
+              <a href="https://knock-on-brain.gitbook.io/knock-on-brain/">
+                Connect with us
+              </a>
+            </button>
+          </div> -->
+          
+          <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="hero-buttonsis" >
+          <div style="margin: auto;
+          width: 50%;
+            padding: 10px;
+            text-align: center;">
+            <button class="copy" id="copy">
+              <a href="https://www.linkedin.com/company/giitsolutions/" style="text-decoration: none; color:white ; margin-right:5px;">
+                Connect with us
+              </a>
+            </button>
+          </div>
+           </div>
+           
+        
+        
+        
+        </div>
+
+
+
+      </div>
+          
+           
+       
+      
+  </section>
+     <!-- End funded  Section -->
+
+
+
+
+
+      <!-- nft section -->
+    <div class="nft-section" id="nft">
+      <div class="nft-image">
+        <img src="./kob/assets/NFT Test 2.png" alt="nft-image"></img>
+        <p class="image-caption">
+          Hii, I'm Jack
+        </p>
+      </div>
+      <div class="nft-content">
+        <h1 id="span-title" style="font-family: Recoleta-Bold; font-size: 37px; font-weight: bold";>
+          <span class="aiml-stats" style="color: blueviolet;">
+            NFT 
+          </span>
+          - Knock On Brain (KOB)
+        </h1>
+        <p class="nft-paragraph" style="font-family:montserrat; font-size: 18px";>
+          Is proud to announce the launch of its exclusive Non-Fungible Tokens (NFTs) as a token of appreciation to our
+          earliest supporters and holders of the KOB Coin.
+        </p>
+        <p style="font-family:montserrat; font-size: 18px">
+          We are gifting these limited-edition NFTs to the first thousands of KOB holders, marking a significant
+          milestone in our journey.
+          We are launching Jack NFT who is the brand ambassador of Knock On Brain and represent KOB in marketing. Jack
+          NFT is a digital collectible, immortalising the early supporters who have contributed to the growth and
+          success of Knock On Brain
+        </p>
+        <div class="nft-buttons">
+          <button id="read-btn">
+            <a href="https://knock-on-brain.gitbook.io/knock-on-brain/">
+              Read WhitePaper
+            </a>
+          </button>
+          <button id="follow-btn">
+            <a href="https://twitter.com/KnockOnBrain">
+              Follow on Twitter
+            </a>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <!-- end nft section -->
+    
+    <!-- you-tube section start -->
+      <div class="video-container"  style=" 
+
+          align-items: center;
+          height: 100vh;
+          text-align: center;">
+
+      <h1 id="span-title" style="font-family: Recoleta-Bold; font-size: 37px;">
+        
+        Let's Find out what is 
+        <span class="aiml-stats" style="color: blueviolet;">
+          Knock On Brain
+         </span>
+      </h1>
+      <br>
+        
+      <iframe width="700" height="350" src="https://www.youtube.com/embed/rcN-CPToi-Q?si=czyfigWbX6AUasu9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> 
+    </div>
+    <!-- you-tube section end -->
+
+    
+
+
+
+
+
+    <!-- feature section -->
+    <div class="features-section" id="features">
+       <!-- <h1>Features</h1> -->
+      <h3>Features that simplify Recruiting!!!</h3>
+      <div class="cards-container">
+        <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="50" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+          <img src="./assets/test.png" class="feature-image"></img>
+          <h1 class="feature-title">
+            Record Test Video
+          </h1>
+          <p class="feature-text">
+            All test sessions are digitally recorded and can be downloaded or watched anytime till one month
+          </p>
+        </div>
+        <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="250" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+          <img src="./assets/values7.png" class="feature-image"></img>
+          <h1 class="feature-title">
+            AI/ML Based Auto Proctoring
+          </h1>
+          <p class="feature-text">
+            Our remote proctoring system check the behaviour of candidate in multiple scenarios during the test and
+            ensures if he has not cheated during the exam
+          </p>
+        </div>
+        <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="450" data-aos-duration="1000"
+          data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+          <img src="./assets/questions.png" class="feature-image"></img>
+          <h1 class="feature-title">
+            10,000+ questions
+          </h1>
+          <p class="feature-text">
+            50+ tests for different job roles with a catalogue of 10,000+ questions which make the every set of test
+            questions unique </p>
+        </div>
+
+        <!--<div data-aos="fade-up" data-aos-offset="200" data-aos-delay="450" data-aos-duration="1000"
+        data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+        <img src="./assets/questions.png" class="feature-image"></img>
+        <h1 class="feature-title">
+          Recorded Test Video
+        </h1>
+        <p class="feature-text">
+          All test sessions are digitally recorded and can be downloaded or watched anytime till one month </p>
+      </div>
+
+      <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="450" data-aos-duration="1000"
+      data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+      <img src="./assets/questions.png" class="feature-image"></img>
+      <h1 class="feature-title">
+        Customize your own test
+      </h1>
+      <p class="feature-text">
+        The software already have pre-defined tech-stack tests, apart from this you can create your own customize tests. </p>
+    </div>
+
+    <div data-aos="fade-up" data-aos-offset="200" data-aos-delay="450" data-aos-duration="1000"
+    data-aos-easing="ease-in-out" data-aos-mirror="true" data-aos-once="false" class="feature-card">
+    <img src="./assets/questions.png" class="feature-image"></img>
+    <h1 class="feature-title">
+      User Friendly<br>Dashboard
+    </h1>
+    <p class="feature-text">
+      Quick-go flow with interactive <br> and responsive dashboard where <br>you can enjoy all the features<br> at low-cost.</p>
+  </div> -->
+
+
+
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+    <!-- end feature section -->
+
+    <!-- our mission section 
+<div class="our-mission" id="our-mission"> 
+      <h1 class="mission-title">Our Mission</h1>
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="mission-card">
+              <h4 class="card-title">
+                Revolutionize The Recruitment Industry
+              </h4><br>
+              <p class="card-paragraph">
+                At Knock On Brain (KOB), our mission is to revolutionize the recruitment industry by leveraging the
+                transformative power of cryptocurrency, blockchain technology, and innovation. We are committed to
+                creating a seamless, transparent, and inclusive ecosystem that empowers employers and job seekers alike,
+                facilitating meaningful connections and fostering opportunities for growth and success.
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="mission-card">
+              <h4 class="card-title">
+                Introduction Of The Kob Coin
+              </h4><br>
+              <p class="card-paragraph">
+                Through our comprehensive suite of recruitment services, AI/ML assessment tool, and the introduction of
+                the KOB Coin, we aim to streamline the hiring process, reduce costs, and enhance transparency and trust.
+                Our mission is to provide a platform where talent is recognized, valued, and matched with the right
+                opportunities, regardless of geographical boundaries or traditional barriers.
+              </p>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="mission-card">
+              <h4 class="card-title">
+                Evolving Global Economy </h4><br>
+              <p class="card-paragraph">
+                At Knock On Brain, we are driven by our commitment to excellence, integrity, and social responsibility.
+                We aspire to be a catalyst for positive change in the recruitment industry, empowering individuals and
+                organisations to thrive in an ever-evolving global economy.
+
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+     end our missions section -->
+   
+     <!-- stats section -->
+    <section id="counts" class="counts">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="count-box">
+              <i class="bi bi-emoji-smile"></i>
+              <div>
+                <span>5000+</span>
+                <p>Happy Clients</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="count-box">
+              <i class="bi bi-journal-richtext" style="color: #ee6c20;"></i>
+              <div>
+                <span>80000+</span>
+                <p>Candidates Assessed</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="count-box">
+              <i class="bi bi-headset" style="color: #15be56;"></i>
+              <div>
+                <span>24/7</span>
+                <p>Hours Of Support</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="count-box">
+              <i class="bi bi-people" style="color: #bb0852;"></i>
+              <div>
+                <span>10+</span>
+                <p>Team Members</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- end stats section -->
+
+
+
+
+
+
+
+    <!-- services section -->
+    <section id="services" class="services">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h2>Services</h2>
+          <p>What we offer?</p>
+        </header>
+
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-box blue">
+              <i class="ri-discuss-line icon"></i>
+              <h3>Tech Scope</h3>
+              <p>Our best mindz are continously working on portal to make it a one stop shop to completely automate the
+                hiring process, keep connected to get more!</p>
+
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-box orange">
+              <i class="ri-discuss-line icon"></i>
+              <h3>Candidate Evaluation</h3>
+              <p>Assess the candidates and hire the best fit for any job role!</p>
+
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-box green">
+              <i class="ri-discuss-line icon"></i>
+              <h3>Custom Solution For Corporates</h3>
+              <p>We are open to fullfill the custom requirements of our customers in the best possible way, feel free to
+                discuss!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end services section -->
+
+    
+
+   
+    <!-- client section 
+    <div class="slider">
+      <h3 class="slider-title">Registered with us</h3>
+      <div class="slide-track">
+        <div class="slide">
+          <img src="./assets/client/1.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/2.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/3.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/4.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/5.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/6.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/7.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/8.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/9.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/10.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/11.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/12.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/13.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/14.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/15.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/16.png" alt="">
+        </div>
+        <div class="slide">
+          <img src="./assets/client/17.png" alt="">
+        </div>
+      </div>
+    </div>
+     end client section -->
+
+    <!-- footer section -->
+    <footer id="footer" class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row gy-4">
+            <div class="col-lg-5 col-md-12 footer-info">
+              <a href="index.php" class="logo d-flex align-items-center">
+                <img style="width:200px; max-height:revert; color: white;" src="./assets/logo1.png" alt="">
+              </a>
+              <p>We connect people from an extraordinarily diverse range of backgrounds and locations</p>
+              <div class="social-links mt-3">
+                <a href="https://www.facebook.com/KnockonBrain/" class="facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://instagram.com/knockonbrain" class="instagram"><i
+                    class="bi bi-instagram bx bxl-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/knockonbrain/" class="linkedin"><i
+                    class="bi bi-linkedin bx bxl-linkedin"></i></a>
+                <a href="https://wa.me/918826439673" class="bi bi-whatsapp bx bxl-whatsapp"></a>
+              </div>
+            </div>
+
+            <div class="col-lg-2 col-6 footer-links">
+              <h4>Useful Links</h4>
+              <ul>
+                <li><i class="bi bi-chevron-right"></i> <a href="#hero">Home</a></li>
+                <li><i class="bi bi-chevron-right"></i> <a href="#values">Features</a></li>
+                <li><i class="bi bi-chevron-right"></i> <a href="#features">Benefits</a></li>
+              </ul>
+            </div>
+
+            <div class="col-lg-2 col-6 footer-links">
+              <br>
+              <br>
+              <ul>
+                <li><i class="bi bi-chevron-right"></i> <a href="index.php#contact">Contact</a></li>
+                <li><i class="bi bi-chevron-right"></i> <a href="instructions.php">Help</a></li>
+                <li><i class="bi bi-chevron-right"></i> <a href="https://knockonbrain.com/schedule.php">Request Demo</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+              <h4>Contact Us</h4>
+              <p>
+                201 E center St Anaheim, USA, CA 92805
+                <br><br>
+                1144, Tower B2, Spaze IT Park, Sector-49, Gurgaon-122018 <br><br>
+                <strong>Phone:</strong> +91-882-643-9673<br>
+                <strong>Email:</strong> contactus@knockonbrain.com<br>
+              </p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="copyright">
+          &copy; Copyright <strong><span>KnockOnBrain</span></strong>. All Rights Reserved
+        </div>
+        <div class="credits">
+
+        </div>
+      </div>
+    </footer>
+    <!-- end footer section -->
+  </main>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="./script.js"></script>
+<script>
+  AOS.init();
+</script>
+
+</html>
